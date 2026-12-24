@@ -32,6 +32,19 @@ const schemaArray = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Google Analytics 4: measure only the public production site. -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-4JK479QJCC"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      if (['purposeconstructionco.com', 'www.purposeconstructionco.com'].includes(window.location.hostname)) {
+        gtag('js', new Date());
+        gtag('config', 'G-4JK479QJCC', {
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false
+        });
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
